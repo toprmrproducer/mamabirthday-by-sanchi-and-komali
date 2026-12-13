@@ -18,3 +18,23 @@ html[lang=en] .head-block h2{font-size:clamp(28px,7.6vw,60px)}
   #c0 .credit{top:56svh}
   #c0 .deco{display:none}
 }
+
+/* paper texture for the plain version: watercolour washes + a faint gold flower repeat + paper grain, all drawn in CSS and SVG */
+html{background:#fbf5ec}
+body{background:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' fill='none' stroke='%23b48a45' stroke-opacity='.3' stroke-width='1'%3E%3Ccircle cx='48' cy='48' r='3'/%3E%3Cpath d='M48 34c5 5 5 9 0 14c-5-5-5-9 0-14zM48 62c5-5 5-9 0-14c-5 5-5 9 0 14zM34 48c5-5 9-5 14 0c-5 5-9 5-14 0zM62 48c-5-5-9-5-14 0c5 5 9 5 14 0z'/%3E%3Ccircle cx='0' cy='0' r='2'/%3E%3Ccircle cx='96' cy='0' r='2'/%3E%3Ccircle cx='0' cy='96' r='2'/%3E%3Ccircle cx='96' cy='96' r='2'/%3E%3Cpath d='M0 48h7M89 48h7M48 0v7M48 89v7'/%3E%3C/svg%3E"),
+  radial-gradient(60% 40% at 8% 6%,rgba(233,150,160,.34),transparent 70%),
+  radial-gradient(55% 38% at 96% 30%,rgba(236,196,120,.32),transparent 70%),
+  radial-gradient(60% 42% at 4% 70%,rgba(170,200,160,.3),transparent 70%),
+  radial-gradient(60% 40% at 92% 96%,rgba(233,150,160,.3),transparent 70%),
+  #fbf5ec}
+body::after{opacity:.16;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .2 0 0 0 0 .12 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.stage,#c0 .stage,#c3 .stage,#c4 .stage,#s4 .stage{background:radial-gradient(90% 60% at 50% 50%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%)}
+#c1 .stage,#s5 .stage{background:radial-gradient(110% 70% at 50% 100%,rgba(200,220,190,.6),rgba(232,238,226,.35) 55%,rgba(255,255,255,0))}
+#c2 .stage,#c7 .stage,#c10 .stage{background:radial-gradient(100% 70% at 50% 50%,rgba(255,255,255,.5),rgba(244,205,200,.5))}
+#c8 .stage,#c11 .stage{background:radial-gradient(100% 70% at 50% 45%,rgba(255,255,255,.55),rgba(246,214,150,.5))}
+#c9 .stage{background:linear-gradient(180deg,#1c1a3a 0%,#372a58 55%,#7a4866 100%)}
+.flow,.voice,.library{background:transparent}
+#frame{display:block;position:fixed;inset:7px;z-index:41;pointer-events:none;border:1px solid var(--gline);border-radius:3px}
+#gate{background:radial-gradient(90% 70% at 50% 38%,rgba(255,255,255,.9) 0,rgba(251,245,236,.6) 55%,rgba(245,234,220,.4) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' fill='none' stroke='%23b48a45' stroke-opacity='.3' stroke-width='1'%3E%3Ccircle cx='48' cy='48' r='3'/%3E%3Cpath d='M48 34c5 5 5 9 0 14c-5-5-5-9 0-14zM48 62c5-5 5-9 0-14c-5 5-5 9 0 14zM34 48c5-5 9-5 14 0c-5 5-9 5-14 0zM62 48c-5-5-9-5-14 0c5 5 9 5 14 0z'/%3E%3C/svg%3E"),#fbf5ec}

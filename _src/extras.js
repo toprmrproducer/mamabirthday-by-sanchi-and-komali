@@ -1,6 +1,6 @@
 
 /* ---------- chapter eyebrows ---------- */
-var EYE = {c1:'01 · Family', c2:'02 · For Maa', c4:'03 · Her Talents', s4:'04 · The Real Maa', s5:'05 · Her People', voice:'06 · Voice Notes', c7:'07 · Maa and Papa', c8:'08 · Dadi', c9:'09 · Nani and Nanaji', album:'10 · The Album', library:'11 · Sticker World', c10:'12 · The Party'};
+var EYE = {c1:'01 · Family', chars:'02 · The Characters', c2:'03 · For Maa', best:'04 · The Best Things', c4:'05 · Her Talents', s4:'06 · The Real Maa', s5:'07 · Her People', voice:'08 · Voice Notes', c7:'09 · Maa and Papa', c8:'10 · Dadi', c9:'11 · Nani and Nanaji', album:'12 · The Album', library:'13 · Sticker World', c10:'14 · The Party'};
 Object.keys(EYE).forEach(function(id){ var sec = document.getElementById(id), h = sec && $('h2', sec); if(h) h.insertAdjacentHTML('afterbegin', '<span class="eye">'+EYE[id]+'</span>'); });
 
 /* ---------- gate: tap the envelope to open the card (the tap also unlocks music) ---------- */
@@ -57,6 +57,7 @@ fetch('lib.json').then(function(r){ return r.json(); }).then(function(d){
   LIB = d; $('#lcount').textContent = d.length;
   var ch = $('#chips'); CATS.forEach(function(c){ var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-c', c[0]); b.textContent = c[1]; b.addEventListener('click', function(){ curCat = c[0]; renderLib(); }); ch.appendChild(b); });
   renderLib();
+  $$('.cc').forEach(function(c){ var cat = c.getAttribute('data-go'), av = $('.av', c).getAttribute('src'), h = ''; d.filter(function(x){ return x[1]===cat && av.indexOf(x[0]+'.')<0; }).filter(function(x,i,a){ return i % Math.max(1, Math.floor(a.length/4)) === 0; }).slice(0,4).forEach(function(x){ h += '<img loading="lazy" src="sprites/'+x[0]+'.webp" alt="">'; }); $('.minis', c).innerHTML = h; });
   $$('.belt').forEach(function(bl){ var cats = bl.getAttribute('data-belt').split(','), list = d.filter(function(x){ return cats.indexOf(x[1])>=0; }).slice(0,16), h = '';
     list.concat(list).forEach(function(x){ h += '<img class="tap" loading="lazy" src="sprites/'+x[0]+'.webp" alt="">'; }); bl.innerHTML = '<div class="belt-in">'+h+'</div>'; });
 });
@@ -78,7 +79,8 @@ $$('.vplay').forEach(function(b){
 window.__maaX = { lbOpen: lbOpen, lbClose: lbClose, get duck(){ return duck; }, get voice(){ return vAudio; }, get lib(){ return LIB; } };
 
 /* ---------- language switch: English default, Hindi on the slider. Sanchi's own words are never translated. ---------- */
-var DICT = {'माँ, आपके लिए कुछ है...':'Maa, something for you...','खोलने के लिए टैप करें':'Tap to open','आवाज़ चालू रखिए':'Keep your sound on','माँ के लिए · WITH LOVE':'FOR MAA · WITH LOVE','जन्मदिन मुबारक':'Happy Birthday','नीचे स्क्रोल करें':'Scroll down',
+var DICT = {'किरदारों से मिलिए':'Discover the Characters','किसी पर टैप करो और उनके सारे रूप देखो':'Tap anyone to see all their looks','आज की बर्थडे गर्ल. बेकर, माली, डांसर, सिंगर और योग चैंपियन':'The birthday girl. Baker, gardener, dancer, singer and yoga champion','माँ के सबसे पसंदीदा इंसान':"Maa's favourite person",'बड़ी बेटी, माँ की परछाईं':"The elder daughter, Maa's shadow",'छोटी बेटी, इस कार्ड की आवाज़':'The younger daughter, the voice of this card','पूरे परिवार का आशीर्वाद':"The whole family's blessing",'ऊपर से गर्व से देख रहे हैं':'Watching over with pride','सारे स्टिकर देखो':'See all stickers','मेरी माँ की सबसे अच्छी बातें':'Best Things About My Mom','Sanchi के अपने शब्दों में':"In Sanchi's own words",'सबसे टैलेंटेड':'The Most Talented','सबसे ख़ूबसूरत':'The Most Beautiful','बहुत मेहनती':'So Hardworking','हमेशा सीखती हैं':'Always Learning','हमेशा पॉज़िटिव':'Always Positive','सबसे बड़ी सपोर्टर':'My Biggest Supporter','बहादुर':'Brave','निस्वार्थ':'Selfless','सबका ख़याल रखती हैं':'Cares For Everyone','हमेशा स्वीट 16':'Forever Sweet 16',
+ 'माँ, आपके लिए कुछ है...':'Maa, something for you...','खोलने के लिए टैप करें':'Tap to open','आवाज़ चालू रखिए':'Keep your sound on','माँ के लिए · WITH LOVE':'FOR MAA · WITH LOVE','जन्मदिन मुबारक':'Happy Birthday','नीचे स्क्रोल करें':'Scroll down',
  'हमारा परिवार':'Our Family','किसी पर भी टैप करो':'Tap anyone','पापा':'Papa','दादी':'Dadi','माँ ★':'Maa ★','माँ':'Maa','दीदी':'Didi','मैं ♥':'Me ♥','सबसे ख़ास':'The Most Special','बेकिंग':'Baking','बागवानी':'Gardening','प्यार':'Love',
  'हुनर, सीखना कभी नहीं छोड़ा':'So Many Talents, Always Learning','केक':'Cake','पौधे':'Plants','योग':'Yoga','नृत्य':'Dance','गाना':'Singing','पढ़ाई':'Reading','ठेकुआ':'Thekua','पतंग':'Kite','हारमोनियम':'Harmonium','मेहंदी':'Mehndi','गुलाब':'Roses','अवॉर्ड':'Award','लोक नृत्य':'Folk Dance','डायरी':'Diary','चाय':'Chai',
  'असली माँ, असली हुनर':'The Real Maa, The Real Talent','अपनों के बीच':'With Her People','उनकी आवाज़ में':'In Their Voices','दो छोटे संदेश, सिर्फ़ माँ के लिए. प्ले दबाओ':'Two little messages, just for Maa. Press play',
@@ -101,3 +103,5 @@ $('#lang').addEventListener('click', function(){ lang = lang==='en' ? 'hi' : 'en
 new MutationObserver(function(){ if(langBusy) return; clearTimeout(langT); langT = setTimeout(applyLang, 20); }).observe(document.body, {childList:true, subtree:true, characterData:true});
 applyLang();
 window.__maaX.setLang = function(l){ lang = l; applyLang(); };
+
+$('#disc').addEventListener('click', function(){ $('#chars').scrollIntoView({behavior: RM?'auto':'smooth'}); });

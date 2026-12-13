@@ -68,3 +68,6 @@ html[lang=en] .hero-top .b{font-size:clamp(38px,10.6vw,124px)}
   #c0 .credit{top:56svh}
   #c0 .deco{display:none}
 }
+#disc{background:rgba(40,6,12,.72);color:var(--cream);box-shadow:none}
+.cc h3,.bi h3{background:none;-webkit-text-fill-color:currentColor}
+.minis img{background:#fbf5ec}

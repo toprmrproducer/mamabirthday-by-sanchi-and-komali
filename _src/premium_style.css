@@ -254,3 +254,25 @@ figure .spr,.hero-maa .spr,.cake .spr,.spr-item .spr,.bub img,.vn .spr{position:
   .bless .say{max-width:900px;font-size:20px}
   #c11 .glow{width:clamp(100px,10vw,140px)!important;top:2svh!important}
 }
+
+/* discover the characters + best things about my mom */
+#disc{position:fixed;left:14px;top:14px;z-index:60;background:rgba(255,253,249,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--gline);border-radius:99px;padding:.5em 1.05em;font-family:var(--ui);font-weight:600;font-size:12px;letter-spacing:.04em;color:var(--ink);cursor:pointer;box-shadow:var(--sh)}
+.crow{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 5vw 22px;margin:0 -5vw;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.crow::-webkit-scrollbar{display:none}
+.cc{position:relative;flex:0 0 min(72vw,300px);scroll-snap-align:center;background:var(--card);border:0;border-radius:8px;box-shadow:var(--sh);padding:1.5em 1.1em 1.3em;text-align:center;cursor:pointer}
+.cc::before{content:"";position:absolute;inset:8px;border:1px solid var(--gline);border-radius:4px;pointer-events:none}
+.cc .av{height:clamp(150px,24svh,210px);width:auto;margin:0 auto;filter:drop-shadow(0 10px 10px rgba(90,30,50,.16))}
+.cc h3{font-family:var(--disp);font-weight:400;color:var(--berry);font-size:clamp(24px,6.4vw,30px);margin:.4em 0 .15em;line-height:1.15}
+.cc p{font-size:14px;line-height:1.45;color:var(--ink2);min-height:2.9em}
+.minis{display:flex;justify-content:center;gap:8px;margin:.9em 0}
+.minis img{width:46px;height:46px;object-fit:contain;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px}
+.cc em{display:inline-block;font-style:normal;font-weight:600;font-size:12px;letter-spacing:.06em;background:var(--ink);color:var(--paper);border-radius:99px;padding:.45em 1.2em}
+.best .bigimg{position:relative;display:block;width:min(74vw,400px);margin:0 auto 2.2em}
+.blist{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:1180px;margin:0 auto;text-align:center}
+.bi{position:relative;background:var(--card);border-radius:8px;box-shadow:var(--sh);padding:1.5em .8em 1.2em}
+.bi b{display:block;font-family:var(--ui);font-weight:600;font-size:11px;letter-spacing:.3em;color:var(--gold)}
+.bi img{height:clamp(96px,26vw,140px);width:auto;margin:.5em auto .3em;filter:drop-shadow(0 8px 8px rgba(90,30,50,.14))}
+.bi h3{font-family:var(--disp);font-weight:400;color:var(--berry);font-size:clamp(18px,4.8vw,24px);line-height:1.2}
+.bi q{display:block;font-family:var(--serif);font-style:italic;font-size:clamp(13px,3.5vw,15px);line-height:1.45;color:var(--ink2);margin-top:.4em}
+html[lang=en] .cc h3,html[lang=en] .bi h3{font-family:var(--serif);font-weight:500}
+@media (min-width:900px){.crow{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;max-width:1080px;margin:0 auto;padding:0}.cc{flex:none}.blist{grid-template-columns:repeat(5,1fr);gap:16px}}

@@ -21,6 +21,7 @@
 <div id="lb" hidden><button id="lbx" type="button" aria-label="बंद करें">✕</button><button id="lbp" type="button" aria-label="पिछला">‹</button><div id="lbc"></div><button id="lbn" type="button" aria-label="अगला">›</button></div>
 <div id="frame"></div>
 <button id="lang" type="button" role="switch" aria-checked="false" aria-label="Language: English or Hindi"><b>EN</b><b>हिं</b></button>
+<button id="disc" type="button">किरदारों से मिलिए</button>
 <canvas id="fx"></canvas>
 <div id="burst"></div>
 <button id="music" type="button" aria-pressed="false"><i>♪</i><span>गाना चलाएँ</span></button>
@@ -69,6 +70,19 @@
  </div>
 </section>
 
+<section class="flow chars" id="chars">
+  <h2 class="ftl">किरदारों से मिलिए</h2>
+  <p class="fsub">किसी पर टैप करो और उनके सारे रूप देखो</p>
+  <div class="crow">
+    <button class="cc tap" type="button" data-go="maa"><img class="av" src="sprites/V065.webp" alt=""><h3>माँ</h3><p>आज की बर्थडे गर्ल. बेकर, माली, डांसर, सिंगर और योग चैंपियन</p><span class="minis"></span><em>सारे स्टिकर देखो</em></button>
+    <button class="cc tap" type="button" data-go="papa"><img class="av" src="sprites/V071.webp" alt=""><h3>पापा</h3><p>माँ के सबसे पसंदीदा इंसान</p><span class="minis"></span><em>सारे स्टिकर देखो</em></button>
+    <button class="cc tap" type="button" data-go="didi"><img class="av" src="sprites/V081.webp" alt=""><h3>दीदी</h3><p>बड़ी बेटी, माँ की परछाईं</p><span class="minis"></span><em>सारे स्टिकर देखो</em></button>
+    <button class="cc tap" type="button" data-go="parivar"><img class="av" src="sprites/chhoti0.webp" alt=""><h3>Sanchi</h3><p>छोटी बेटी, इस कार्ड की आवाज़</p><span class="minis"></span><em>सारे स्टिकर देखो</em></button>
+    <button class="cc tap" type="button" data-go="dadi"><img class="av" src="sprites/D03.webp" alt=""><h3>दादी</h3><p>पूरे परिवार का आशीर्वाद</p><span class="minis"></span><em>सारे स्टिकर देखो</em></button>
+    <button class="cc tap" type="button" data-go="nani"><img class="av" src="sprites/V133.webp" alt=""><h3>नानी और नाना</h3><p>ऊपर से गर्व से देख रहे हैं</p><span class="minis"></span><em>सारे स्टिकर देखो</em></button>
+  </div>
+</section>
+
 <!-- 2 · sabse khaas -->
 <section class="scene" id="c2" style="--h:250" data-fall="1" data-deco="V173,V164,V180,V172,V156,V175">
  <div class="stage">
@@ -92,6 +106,24 @@
   <figure class="pop fx" style="right:4vw;bottom:6svh;width:clamp(140px,44vw,320px)" data-op="0.40,0.48,1,1" data-x="40,0"><img class="spr tap" src="sprites/V113.webp" alt=""><figcaption>बागवानी</figcaption></figure>
   <figure class="pop fx" style="left:50%;bottom:22svh;width:clamp(110px,32vw,240px);translate:-50% 0" data-op="0.62,0.70,1,1" data-sc="0.4,1"><img class="spr tap" src="sprites/V115.webp" alt=""><figcaption>प्यार</figcaption></figure>
  </div>
+</section>
+
+<section class="flow best" id="best">
+  <h2 class="ftl">मेरी माँ की सबसे अच्छी बातें</h2>
+  <p class="fsub">Sanchi के अपने शब्दों में</p>
+  <img class="spr bob tap bigimg" src="sprites/V118.webp" alt="">
+  <div class="blist">
+    <div class="bi"><b>01</b><img class="tap" loading="lazy" src="sprites/V033.webp" alt=""><h3>सबसे टैलेंटेड</h3><q>tum sabse zyada talented ho</q></div>
+    <div class="bi"><b>02</b><img class="tap" loading="lazy" src="sprites/V061.webp" alt=""><h3>सबसे ख़ूबसूरत</h3><q>one of the most beautiful women i know</q></div>
+    <div class="bi"><b>03</b><img class="tap" loading="lazy" src="sprites/V013.webp" alt=""><h3>बहुत मेहनती</h3><q>you are very hardworking</q></div>
+    <div class="bi"><b>04</b><img class="tap" loading="lazy" src="sprites/V036.webp" alt=""><h3>हमेशा सीखती हैं</h3><q>tumhe learn karna pasand hai</q></div>
+    <div class="bi"><b>05</b><img class="tap" loading="lazy" src="sprites/V065.webp" alt=""><h3>हमेशा पॉज़िटिव</h3><q>tum hamesha positive-positive rehne ki koshish karti ho</q></div>
+    <div class="bi"><b>06</b><img class="tap" loading="lazy" src="sprites/V115.webp" alt=""><h3>सबसे बड़ी सपोर्टर</h3><q>you are the biggest supporter of me</q></div>
+    <div class="bi"><b>07</b><img class="tap" loading="lazy" src="sprites/V031.webp" alt=""><h3>बहादुर</h3><q>tum itni brave ho</q></div>
+    <div class="bi"><b>08</b><img class="tap" loading="lazy" src="sprites/V112.webp" alt=""><h3>निस्वार्थ</h3><q>one of the most selfless people i know</q></div>
+    <div class="bi"><b>09</b><img class="tap" loading="lazy" src="sprites/V110.webp" alt=""><h3>सबका ख़याल रखती हैं</h3><q>tum sabke-sabke liye dhyan rakhti ho</q></div>
+    <div class="bi"><b>10</b><img class="tap" loading="lazy" src="sprites/V062.webp" alt=""><h3>हमेशा स्वीट 16</h3><q>abhi sweet 16 hi hai tumhara</q></div>
+  </div>
 </section>
 
 <!-- 4 · hunar, cute skills -->
