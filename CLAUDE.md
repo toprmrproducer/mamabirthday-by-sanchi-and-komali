@@ -8,3 +8,4 @@ Static site, no build tools. Serve the folder (`python3 -m http.server 8792`).
 - Sanchi's message text in `app.js` MSG is verbatim. Do not edit it.
 - Testing: mute all audio first (see Rule Bank: mute-audio-while-testing-in-browser). The cover (#gate) must be tapped before the page scrolls.
 - Live on GitHub Pages: https://toprmrproducer.github.io/mamabirthday-by-sanchi-and-komali/ (push to main to update). The repo is public, so never add anything private.
+- Two versions: `/` is the velvet wedding-card look (`_src/velvet.css`), `/plain/` is the plain ivory look (`style-plain.css` from `_src/plain_extra.css`). Same page and script; the build writes both.

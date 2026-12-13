@@ -30,3 +30,11 @@ for name, s in (("index.html", t), ("app.js", j), ("style.css", open(P + "/premi
 need = set(re.findall(r'(?:src|poster|href|data-src)="([^"#]+)"', t))
 miss = [n for n in need if not n.startswith("http") and not os.path.exists(D + "/" + n)]
 print("built; missing:", miss)
+
+# plain ivory version at /plain/ : same page and script, its own stylesheet, assets resolved from the site root
+os.makedirs(D + "/plain", exist_ok=True)
+open(D + "/style-plain.css", "w").write(open(P + "/premium_style.css").read() + open(P + "/plain_extra.css").read())
+tp = t.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="../">').replace('href="style.css"', 'href="style-plain.css"').replace('content="#3a0910"', 'content="#fbf5ec"')
+assert 'style-plain.css' in tp and '<base href="../">' in tp
+open(D + "/plain/index.html", "w").write(tp)
+print("plain built")

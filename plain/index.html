@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>माँ के लिए</title>
+<meta name="theme-color" content="#fbf5ec">
+<link rel="preload" href="sprites/V056.webp" as="image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Mukta:wght@400;500;600;700&family=Rozha+One&display=swap">
+<link rel="stylesheet" href="style-plain.css">
+</head>
+<body>
+<!-- ## read 2026-12-13 claude: v2 cute cartoon site. Scenes are sticky stages driven by app.js data-y/x/sc/rot/op (scene progress 0..1). s5/s6 are the preserved folk-painting-plus-photo tracks. -->
+
+<div id="gate"><div class="gate-in">
+  <div class="g1">माँ, आपके लिए कुछ है...</div>
+  <button id="open" type="button"><img src="sprites/V173.webp" alt=""><span>खोलने के लिए टैप करें</span></button>
+  <div class="g2">आवाज़ चालू रखिए</div>
+</div></div>
+<div id="lb" hidden><button id="lbx" type="button" aria-label="बंद करें">✕</button><button id="lbp" type="button" aria-label="पिछला">‹</button><div id="lbc"></div><button id="lbn" type="button" aria-label="अगला">›</button></div>
+<div id="frame"></div>
+<button id="lang" type="button" role="switch" aria-checked="false" aria-label="Language: English or Hindi"><b>EN</b><b>हिं</b></button>
+<canvas id="fx"></canvas>
+<div id="burst"></div>
+<button id="music" type="button" aria-pressed="false"><i>♪</i><span>गाना चलाएँ</span></button>
+
+<audio id="a0" src="songs/01-baar-baar.mp3" preload="none" loop></audio>
+<audio id="a1" src="songs/02-dil-hai-chhota-sa.mp3" preload="none" loop></audio>
+<audio id="a2" src="songs/03-ek-pyar-ka-nagma.mp3" preload="none" loop></audio>
+
+<main>
+
+<!-- 0 · hero -->
+<section class="scene" id="c0" style="--h:190" data-fall="1" data-deco="V156,V152,V162,V163,V175,V169">
+ <div class="stage">
+  <div class="rays"></div>
+  <div class="cloud" style="left:-10vw;top:22svh;--s:1.1"></div><div class="cloud" style="right:-14vw;top:56svh;--s:.9"></div>
+  <img class="garland fx" src="sprites/V160.webp" alt="" style="left:-6vw" data-y="0,-12">
+  <img class="garland fx" src="sprites/V160.webp" alt="" style="left:44vw" data-y="0,-12">
+  <div class="hero-top fx" data-y="0,-18" data-op="0,0,0.5,0.75">
+    <div class="a">माँ के लिए · WITH LOVE</div>
+    <h1 class="b">जन्मदिन मुबारक</h1>
+  </div>
+  <div class="hero-maa fx" data-sc="1,1.18" data-y="0,-6"><img class="spr bob tap" src="sprites/V056.webp" alt="माँ"></div>
+  <img class="spr float tap fx" src="sprites/V146.webp" alt="" style="left:2vw;bottom:15svh;width:clamp(90px,26vw,200px)" data-x="0,-30" data-rot="0,-14">
+  <img class="spr float2 tap fx" src="sprites/V172.webp" alt="" style="right:2vw;bottom:17svh;width:clamp(80px,22vw,170px)" data-x="0,30" data-rot="0,14">
+  <img class="spr float2 tap fx" src="sprites/V153.webp" alt="" style="left:3vw;top:30svh;width:clamp(70px,19vw,150px)" data-x="0,-34">
+  <img class="spr float tap fx" src="sprites/V180.webp" alt="" style="right:4vw;top:31svh;width:clamp(70px,19vw,150px)" data-x="0,34">
+  <div class="credit fx" data-op="0,0,0.3,0.5"><small>Made by</small><strong>Sanchi &amp; Komali</strong><em>with Love ♥</em></div>
+  <div class="hint fx" data-op="0,0,0.12,0.22">नीचे स्क्रोल करें<br><b>⌄</b></div>
+ </div>
+</section>
+
+<div class="belt" data-belt="maa"></div>
+
+<!-- 1 · family lineup -->
+<section class="scene" id="c1" style="--h:260" data-deco="V148,V150,V151,V154,V155,V149,V152,V153">
+ <div class="stage">
+  <div class="dots"></div>
+  <h2 class="ttl fx" data-op="0,0.04,1,1" data-y="4,-2">हमारा परिवार<small>किसी पर भी टैप करो</small></h2>
+  <div class="lineup">
+    <figure class="mem fx" style="--x:22%;--b:50%;--w:26%" data-op="0.30,0.38,1,1" data-y="14,0"><img class="spr bob tap" data-go="papa" src="sprites/V071.webp" alt="पापा"><figcaption>पापा</figcaption></figure>
+    <figure class="mem fx" style="--x:78%;--b:50%;--w:25%" data-op="0.46,0.54,1,1" data-y="14,0"><img class="spr bob tap" data-go="dadi" src="sprites/D03.webp" alt="दादी"><figcaption>दादी</figcaption></figure>
+    <figure class="mem fx" style="--x:50%;--b:10%;--w:33%" data-op="0.10,0.18,1,1" data-sc="0.6,1"><img class="spr bob tap" data-go="maa" src="sprites/V065.webp" alt="माँ"><figcaption class="star">माँ ★</figcaption></figure>
+    <figure class="mem fx" style="--x:17%;--b:6%;--w:25%" data-op="0.58,0.66,1,1" data-x="-30,0"><img class="spr bob tap" data-go="didi" src="sprites/V081.webp" alt="दीदी"><figcaption>दीदी</figcaption></figure>
+    <figure class="mem fx" style="--x:83%;--b:6%;--w:25%" data-op="0.70,0.78,1,1" data-x="30,0"><img class="spr bob tap" data-go="parivar" src="sprites/chhoti0.webp" alt="मैं"><figcaption>मैं ♥</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<!-- 2 · sabse khaas -->
+<section class="scene" id="c2" style="--h:250" data-fall="1" data-deco="V173,V164,V180,V172,V156,V175">
+ <div class="stage">
+  <div class="hearts-bg"></div>
+  <img class="spr peek fx" src="sprites/V109.webp" alt="" style="left:-4vw;top:3svh;width:clamp(130px,40vw,300px)" data-x="-40,0" data-rot="-8,-3">
+  <div class="note fx" data-y="40,0" data-rot="3,-1.5" data-op="0,0.1,1,1">
+    <h2>सबसे ख़ास</h2><p class="say" id="say-p1a" data-say="0.16,0.82"></p>
+  </div>
+  <img class="spr peek fx" src="sprites/V110.webp" alt="" style="right:-3vw;bottom:2svh;width:clamp(130px,40vw,300px)" data-x="40,0" data-rot="6,2">
+ </div>
+</section>
+
+<!-- 3 · gun -->
+<section class="scene" id="c3" style="--h:240" data-deco="V144,V145,V147,V149,V155,V143">
+ <div class="stage">
+  <div class="stripes"></div>
+  <div class="note yellow fx" style="top:9svh;translate:-50% 0" data-op="0,0.06,1,1" data-y="10,0">
+    <p class="say" id="say-p1b" data-say="0.08,0.45"></p>
+  </div>
+  <figure class="pop fx" style="left:4vw;bottom:6svh;width:clamp(140px,44vw,320px)" data-op="0.18,0.26,1,1" data-x="-40,0"><img class="spr tap" src="sprites/V112.webp" alt=""><figcaption>बेकिंग</figcaption></figure>
+  <figure class="pop fx" style="right:4vw;bottom:6svh;width:clamp(140px,44vw,320px)" data-op="0.40,0.48,1,1" data-x="40,0"><img class="spr tap" src="sprites/V113.webp" alt=""><figcaption>बागवानी</figcaption></figure>
+  <figure class="pop fx" style="left:50%;bottom:22svh;width:clamp(110px,32vw,240px);translate:-50% 0" data-op="0.62,0.70,1,1" data-sc="0.4,1"><img class="spr tap" src="sprites/V115.webp" alt=""><figcaption>प्यार</figcaption></figure>
+ </div>
+</section>
+
+<!-- 4 · hunar, cute skills -->
+<section class="scene" id="c4" style="--h:380" data-deco="V170,V167,V168,V165,V166,V169">
+ <div class="stage">
+  <div class="dots lilac"></div>
+  <div class="head-block fx" data-op="0,0.04,0.30,0.40" data-y="2,-4">
+    <img class="spr bob tap" src="sprites/V063.webp" alt="" style="position:relative;width:clamp(120px,34vw,210px);margin-bottom:2.5svh">
+    <h2>हुनर, सीखना कभी नहीं छोड़ा</h2>
+    <p class="say" id="say-p2" data-say="0.04,0.28"></p>
+  </div>
+  <div class="track bubbles" data-range="0.34,1" data-ih="33" style="top:12svh">
+    <div class="t-item bub" data-cap="केक"><img src="sprites/V009.webp" alt=""></div>
+    <div class="t-item bub" data-cap="पौधे"><img src="sprites/V017.webp" alt=""></div>
+    <div class="t-item bub" data-cap="योग"><img src="sprites/V025.webp" alt=""></div>
+    <div class="t-item bub" data-cap="नृत्य"><img src="sprites/V031.webp" alt=""></div>
+    <div class="t-item bub" data-cap="गाना"><img src="sprites/V033.webp" alt=""></div>
+    <div class="t-item bub" data-cap="पढ़ाई"><img src="sprites/V036.webp" alt=""></div>
+    <div class="t-item bub" data-cap="ठेकुआ"><img src="sprites/V054.webp" alt=""></div>
+    <div class="t-item bub" data-cap="पतंग"><img src="sprites/V053.webp" alt=""></div>
+  </div>
+  <div class="track bubbles" data-range="0.34,1" data-dir="1" data-ih="33" style="top:54svh">
+    <div class="t-item bub" data-cap="हारमोनियम"><img src="sprites/V034.webp" alt=""></div>
+    <div class="t-item bub" data-cap="मेहंदी"><img src="sprites/V052.webp" alt=""></div>
+    <div class="t-item bub" data-cap="बेकिंग"><img src="sprites/V013.webp" alt=""></div>
+    <div class="t-item bub" data-cap="गुलाब"><img src="sprites/V022.webp" alt=""></div>
+    <div class="t-item bub" data-cap="अवॉर्ड"><img src="sprites/V028.webp" alt=""></div>
+    <div class="t-item bub" data-cap="लोक नृत्य"><img src="sprites/V032.webp" alt=""></div>
+    <div class="t-item bub" data-cap="डायरी"><img src="sprites/V037.webp" alt=""></div>
+    <div class="t-item bub" data-cap="चाय"><img src="sprites/V055.webp" alt=""></div>
+  </div>
+ </div>
+</section>
+
+<section class="scene" id="s4" style="--h:340">
+ <div class="stage">
+  <div class="dots"></div>
+  <div class="head-block fx" id="s4head" data-op="0,0.04,0.18,0.28" data-y="2,-4">
+    <h2>असली माँ, असली हुनर</h2>
+  </div>
+  <div class="track" id="trk4" data-range="0.22,1" data-ih="54" style="top:50%;margin-top:-27svh">
+<div class="t-item paint"><div class="polaroid folk" style="transform:rotate(-2deg)"><img src="folk/A003.webp" alt=""></div></div>
+    <div class="t-item" data-cap="केक"><div class="polaroid"><div class="film"><img src="img/cake-doll.jpg" alt=""></div></div></div>
+    <div class="t-item"><div class="polaroid"><div class="film"><img src="img/cake-pineapple.jpg" alt=""></div></div></div>
+    <div class="t-item"><div class="polaroid"><div class="film"><img src="img/cake-pista.jpg" alt=""></div></div></div>
+<div class="t-item paint"><div class="polaroid folk" style="transform:rotate(1.5deg)"><img src="folk/A004.webp" alt=""></div></div>
+    <div class="t-item" data-cap="योग"><div class="polaroid"><div class="film"><video src="vid/yoga-award.mp4" poster="img/yoga-award-poster.jpg" muted loop playsinline autoplay></video></div></div></div>
+    <div class="t-item"><div class="polaroid"><div class="film"><video src="vid/yoga-group.mp4" poster="img/yoga-group-poster.jpg" muted loop playsinline autoplay></video></div></div></div>
+<div class="t-item paint"><div class="polaroid folk" style="transform:rotate(-1.5deg)"><img src="folk/A005.webp" alt=""></div></div>
+    <div class="t-item"><div class="polaroid"><div class="film"><img src="img/stage-dance.jpg" alt=""></div></div></div>
+    <div class="t-item"><div class="polaroid"><div class="film"><img src="img/sangeet-dance.jpg" alt=""></div></div></div>
+    <div class="t-item paint"><div class="polaroid folk" style="transform:rotate(2deg)"><img src="folk/A006.webp" alt=""></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 5 · अपनों के बीच -->
+<section class="scene" id="s5" style="--h:440" data-fall="1">
+ <div class="stage">
+  <div class="dots"></div>
+  <div class="garland" style="top:-8px"></div>
+  <div class="head-block fx" id="s5head" data-op="0,0.04,0.26,0.36" data-y="2,-4">
+    <h2>अपनों के बीच</h2>
+    <p class="say" id="say-p3" data-say="0.04,0.26"></p>
+  </div>
+  <div class="track" id="trk5a" data-range="0.30,1" data-dir="-1" data-ih="40" style="top:5%">
+    <div class="t-item paint"><div class="polaroid folk" style="transform:rotate(-2deg)"><img src="folk/A007.webp" alt=""></div></div>
+    <div class="t-item"><div class="polaroid" style="transform:rotate(-2deg)"><div class="film"><img src="img/maa-papa-didi.jpg" alt=""></div></div></div>
+    <div class="t-item"><div class="polaroid" style="transform:rotate(1.5deg)"><div class="film"><img src="img/mom-dad.jpg" alt=""></div></div></div>
+    <div class="t-item"><div class="polaroid" style="transform:rotate(-1deg)"><div class="film"><img src="img/garden-with-daughter.jpg" alt=""></div></div></div>
+    <div class="t-item"><div class="polaroid" style="transform:rotate(2deg)"><div class="film"><img src="img/me-and-di.jpg" alt=""></div></div></div>
+    <div class="t-item"><div class="polaroid" style="transform:rotate(-1.5deg)"><div class="film"><video src="vid/puja-didi-baby.mp4" poster="img/puja-didi-baby-poster.jpg" muted loop playsinline autoplay></video></div></div></div>
+    <div class="t-item"><div class="polaroid" style="transform:rotate(1deg)"><div class="film"><img src="img/maa-papa-diwali.jpg" alt=""></div></div></div>
+    <div class="t-item"><div class="polaroid" style="transform:rotate(-2deg)"><div class="film"><img src="img/independence-day.jpg" alt=""></div></div></div>
+  </div>
+  <div class="track" id="trk5b" data-range="0.30,1" data-dir="1" data-ih="40" style="top:53%">
+    <div class="t-item paint"><div class="polaroid folk" style="transform:rotate(1.5deg)"><img src="folk/A011.webp" alt=""></div></div>
+    <div class="t-item"><div class="polaroid" style="transform:rotate(1.5deg)"><div class="film"><img src="img/siblings.jpg" alt=""></div></div></div>
+    <div class="t-item"><div class="polaroid" style="transform:rotate(-2deg)"><div class="film"><video src="vid/sangeet-fun.mp4" poster="img/sangeet-fun-poster.jpg" muted loop playsinline autoplay></video></div></div></div>
+    <div class="t-item"><div class="polaroid" style="transform:rotate(1deg)"><div class="film"><img src="img/friends-dhinchak.jpg" alt=""></div></div></div>
+    <div class="t-item"><div class="polaroid" style="transform:rotate(-1.5deg)"><div class="film"><img src="img/rosy-aunty.jpg" alt=""></div></div></div>
+    <div class="t-item"><div class="polaroid" style="transform:rotate(2deg)"><div class="film"><img src="img/rose-garden.jpg" alt=""></div></div></div>
+    <div class="t-item"><div class="polaroid" style="transform:rotate(-1deg)"><div class="film"><img src="img/stunning.jpg" alt=""></div></div></div>
+    <div class="t-item paint"><div class="polaroid folk" style="transform:rotate(-1.5deg)"><img src="folk/A010.webp" alt=""></div></div>
+    <div class="t-item"><div class="polaroid" style="transform:rotate(1.5deg)"><div class="film"><img src="img/mehndi-hands.jpg" alt=""></div></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="flow voice" id="voice">
+  <h2 class="ftl">उनकी आवाज़ में</h2>
+  <p class="fsub">दो छोटे संदेश, सिर्फ़ माँ के लिए. प्ले दबाओ</p>
+  <div class="vrow">
+    <div class="vn"><img class="spr bob tap" src="sprites/V078.webp" alt=""><h3>दीदी</h3>
+      <button class="vplay" type="button" data-src="songs/didi-voice-note.mp3" aria-label="दीदी का संदेश सुनो"><b>▶</b><span class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><em></em></button></div>
+    <div class="vn"><img class="spr bob2 tap" src="sprites/chhoti0.webp" alt=""><h3>Sanchi</h3>
+      <button class="vplay" type="button" data-src="songs/sanchi-voice-note.mp3" aria-label="Sanchi का संदेश सुनो"><b>▶</b><span class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><em></em></button></div>
+  </div>
+</section>
+
+<!-- 7 · maa papa -->
+<section class="scene" id="c7" style="--h:210" data-fall="1" data-deco="V163,V173,V175,V151,V180,V164">
+ <div class="stage">
+  <div class="hearts-bg"></div>
+  <h2 class="ttl fx" data-op="0,0.05,1,1">माँ <span>♥</span> पापा</h2>
+  <img class="spr bob tap fx" src="sprites/V101.webp" alt="" style="left:50%;bottom:22svh;width:clamp(170px,50vw,380px);translate:-50% 0" data-sc="0.7,1.05" data-op="0,0.08,1,1">
+  <img class="spr float tap fx" src="sprites/V104.webp" alt="" style="left:-2vw;top:22svh;width:clamp(110px,34vw,250px)" data-op="0.25,0.35,1,1" data-x="-30,0">
+  <img class="spr float2 tap fx" src="sprites/V106.webp" alt="" style="right:-2vw;top:20svh;width:clamp(110px,34vw,250px)" data-op="0.45,0.55,1,1" data-x="30,0">
+  <img class="spr float tap fx" src="sprites/V103.webp" alt="" style="left:0;bottom:3svh;width:clamp(90px,28vw,210px)" data-op="0.6,0.7,1,1" data-y="20,0">
+  <img class="spr float2 tap fx" src="sprites/V102.webp" alt="" style="right:0;bottom:3svh;width:clamp(90px,28vw,210px)" data-op="0.7,0.8,1,1" data-y="20,0">
+ </div>
+</section>
+
+<div class="belt rev" data-belt="jodi,parivar"></div>
+
+<!-- 8 · dadi -->
+<section class="scene" id="c8" style="--h:240" data-deco="V156,V158,V159,V157,V153,V177">
+ <div class="stage">
+  <div class="rays soft"></div>
+  <h2 class="ttl fx" data-op="0,0.05,1,1">दादी का आशीर्वाद</h2>
+  <img class="spr bob tap fx" src="sprites/D25.webp" alt="" style="left:50%;bottom:8svh;width:clamp(170px,50vw,360px);translate:-50% 0" data-sc="0.7,1" data-op="0,0.08,1,1">
+  <img class="spr float tap fx" src="sprites/D21.webp" alt="" style="left:-3vw;top:19svh;width:clamp(120px,40vw,290px)" data-op="0.22,0.32,1,1" data-x="-30,0">
+  <img class="spr float2 tap fx" src="sprites/D30.webp" alt="" style="right:-3vw;top:33svh;width:clamp(110px,36vw,270px)" data-op="0.42,0.52,1,1" data-x="30,0">
+  <img class="spr float tap fx" src="sprites/D07.webp" alt="" style="left:2vw;bottom:5svh;width:clamp(80px,22vw,170px)" data-op="0.6,0.7,1,1" data-y="20,0">
+  <img class="spr float2 tap fx" src="sprites/D09.webp" alt="" style="right:2vw;bottom:5svh;width:clamp(80px,22vw,170px)" data-op="0.72,0.82,1,1" data-y="20,0">
+ </div>
+</section>
+
+<!-- 9 · nani nana -->
+<section class="scene" id="c9" style="--h:300">
+ <div class="stage">
+  <div class="stars" id="stars"></div>
+  <img class="spr cloudy fx" src="sprites/V133.webp" alt="" style="left:50%;top:4svh;width:clamp(150px,46vw,320px);translate:-50% 0" data-y="-10,6">
+  <div class="head-block night fx" data-op="0,0.04,0.36,0.46" data-y="6,0">
+    <h2>नानी और नाना के नाम</h2>
+    <p class="say" id="say-p4" data-say="0.06,0.34"></p>
+  </div>
+  <div class="track" data-range="0.42,0.92" data-ih="44" style="top:44%">
+    <div class="t-item"><div class="polaroid" style="transform:rotate(-2deg)"><div class="film"><img src="img/old-with-toddler.jpg" alt=""></div></div></div>
+    <div class="t-item spr-item"><img class="spr" src="sprites/V131.webp" alt=""></div>
+    <div class="t-item"><div class="polaroid" style="transform:rotate(1.5deg)"><div class="film"><img src="img/nanima-hug.jpg" alt=""></div></div></div>
+    <div class="t-item spr-item"><img class="spr" src="sprites/V135.webp" alt=""></div>
+    <div class="t-item"><div class="polaroid" style="transform:rotate(-1deg)"><div class="film"><img src="img/nanima-selfie.jpg" alt=""></div></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="flow album" id="album">
+  <h2 class="ftl">यादों का एल्बम</h2>
+  <p class="fsub">किसी भी तस्वीर या वीडियो पर टैप करो</p>
+  <div class="grid" id="agrid"></div>
+</section>
+
+<section class="flow library" id="library">
+  <h2 class="ftl">हमारी कार्टून दुनिया</h2>
+  <p class="fsub">पूरा परिवार, <span id="lcount"></span> स्टिकर में</p>
+  <div class="chips" id="chips"></div>
+  <div class="lgrid" id="lgrid"></div>
+</section>
+
+<div class="belt" data-belt="cheezein"></div>
+
+<!-- 10 · party -->
+<section class="scene" id="c10" style="--h:230" data-fall="1" data-deco="V172,V146,V144,V145,V143,V174,V175,V162">
+ <div class="stage">
+  <div class="dots pink"></div>
+  <img class="garland fx" src="sprites/V161.webp" alt="" style="left:-6vw" data-y="-8,0">
+  <img class="garland fx" src="sprites/V161.webp" alt="" style="left:44vw" data-y="-8,0">
+  <h2 class="ttl fx" data-op="0,0.05,1,1" style="top:9svh">पार्टी टाइम!</h2>
+  <img class="spr bob tap fx" src="sprites/V123.webp" alt="" style="left:50%;top:20svh;width:clamp(180px,56vw,420px);translate:-50% 0" data-sc="0.6,1" data-op="0,0.06,1,1">
+  <img class="spr float tap fx" src="sprites/V111.webp" alt="" style="left:-4vw;bottom:3svh;width:clamp(110px,34vw,250px)" data-op="0.2,0.3,1,1" data-x="-30,0">
+  <img class="spr float2 tap fx" src="sprites/D28.webp" alt="" style="right:-4vw;bottom:3svh;width:clamp(120px,38vw,270px)" data-op="0.32,0.42,1,1" data-x="30,0">
+  <img class="spr float tap fx" src="sprites/V060.webp" alt="" style="left:1vw;top:47svh;width:clamp(90px,27vw,210px)" data-op="0.5,0.6,1,1" data-sc="0.5,1">
+  <img class="spr float2 tap fx" src="sprites/V058.webp" alt="" style="right:1vw;top:47svh;width:clamp(90px,27vw,210px)" data-op="0.6,0.7,1,1" data-sc="0.5,1">
+  <button class="cake fx" id="cake" type="button" data-op="0.45,0.55,1,1" data-sc="0.4,1" aria-label="केक पर टैप करो"><img class="spr" src="sprites/V146.webp" alt=""><span>केक पर टैप करो!</span></button>
+ </div>
+</section>
+
+<!-- 11 · blessing finale -->
+<section class="scene" id="c11" style="--h:260" data-fall="1" data-deco="V159,V180,V153,V157,V176,V179">
+ <div class="stage">
+  <div class="rays gold"></div>
+  <img class="spr glow fx" src="sprites/V178.webp" alt="" style="left:50%;top:3svh;width:clamp(120px,36vw,250px);translate:-50% 0" data-sc="0.8,1" data-op="0,0.06,1,1">
+  <img class="spr float fx" src="sprites/V177.webp" alt="" style="left:4vw;top:9svh;width:clamp(70px,20vw,150px)" data-op="0.06,0.14,1,1">
+  <img class="spr float2 fx" src="sprites/V156.webp" alt="" style="right:5vw;top:11svh;width:clamp(60px,17vw,130px)" data-op="0.06,0.14,1,1">
+  <div class="bless">
+    <p class="say" id="say-bless" data-say="0.10,0.40"></p>
+    <div class="hb fx" id="hb" data-op="0.42,0.52,1,1" data-sc="0.6,1"></div>
+    <img class="spr fam fx" src="sprites/D29.webp" alt="" data-op="0.55,0.65,1,1" data-y="20,0">
+    <div class="credit fx" data-op="0.70,0.80,1,1"><small>Made by</small><strong>Sanchi &amp; Komali</strong><em>with Love ♥</em></div>
+    <button class="again fx" id="again" data-op="0.82,0.92,1,1">फिर से शुरू से ↺</button>
+  </div>
+ </div>
+</section>
+
+</main>
+<script src="app.js"></script>
+</body>
+</html>

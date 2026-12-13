@@ -1,0 +1,20 @@
+
+/* ## read 2026-12-13 claude: additions for the plain ivory version (/plain/): language switch, English heading font, wide hero fixes. No velvet, no frame. */
+#frame{display:none}
+#lang{position:fixed;right:14px;top:14px;z-index:210;display:flex;align-items:center;padding:3px;border-radius:99px;border:1px solid var(--gline);background:rgba(255,253,249,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer;font-family:var(--ui);font-weight:600;font-size:12px;letter-spacing:.08em;color:var(--ink)}
+#lang b{position:relative;z-index:1;font-weight:600;width:44px;padding:.42em 0;text-align:center;transition:color .3s}
+#lang::before{content:"";position:absolute;left:3px;top:3px;bottom:3px;width:44px;border-radius:99px;background:var(--ink);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+html[lang=hi] #lang::before{transform:translateX(44px)}
+html[lang=en] #lang b:first-child,html[lang=hi] #lang b:last-child{color:var(--paper)}
+html[lang=en] .ttl,html[lang=en] .ftl,html[lang=en] .head-block h2,html[lang=en] .hero-top .b,html[lang=en] .g1,html[lang=en] .note h2,html[lang=en] .vn h3{font-family:var(--serif);font-weight:500;font-variation-settings:"opsz" 144;letter-spacing:-.012em}
+html[lang=en] .hero-top .b{font-size:clamp(38px,10.6vw,124px)}
+html[lang=en] .ttl{font-size:clamp(32px,8.8vw,74px)}
+html[lang=en] .head-block h2{font-size:clamp(28px,7.6vw,60px)}
+.ttl{top:8.5svh}
+#c10 .ttl{top:15svh!important}
+@media (min-width:900px) and (orientation:landscape){
+  .hero-top{top:19svh}
+  html[lang=en] .hero-top .b,.hero-top .b{font-size:clamp(54px,5.7vw,104px);white-space:nowrap}
+  #c0 .credit{top:56svh}
+  #c0 .deco{display:none}
+}
