@@ -7,4 +7,4 @@ Static site, no build tools. Serve the folder (`python3 -m http.server 8792`).
 - `sprites/` cartoon stickers (webp, from ChatGPT; never generate images here), `lib.json` sticker index `[id, category, ratio]` built by `_src/mklib.py`, `img/` real photos, `vid/` videos, `folk/` paintings, `songs/` 3 music tracks + 2 voice notes.
 - Sanchi's message text in `app.js` MSG is verbatim. Do not edit it.
 - Testing: mute all audio first (see Rule Bank: mute-audio-while-testing-in-browser). The cover (#gate) must be tapped before the page scrolls.
-- Not deployed. Publishing to GitHub Pages needs Shreyas's yes (family photos become public).
+- Live on GitHub Pages: https://toprmrproducer.github.io/mamabirthday-by-sanchi-and-komali/ (push to main to update). The repo is public, so never add anything private.
